@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى حبيبتي</title>
+    <style>
+        body { background-color: #000; color: #fff; text-align: center; font-family: 'Segoe UI', Tahoma, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        #display-area { width: 90%; max-width: 500px; }
+        .hidden { display: none; }
+        img { max-width: 250px; border-radius: 20px; margin-bottom: 20px; border: 2px solid #ff69b4; }
+        #flower { font-size: 80px; margin-bottom: 20px; }
+        button { padding: 15px 30px; margin: 10px; font-size: 18px; border-radius: 10px; border: none; cursor: pointer; background: #ff69b4; color: white; transition: 0.3s; }
+        button:hover { background: #ff1493; }
+        #message-text { font-size: 22px; line-height: 1.6; padding: 0 20px; }
+    </style>
+</head>
+<body>
+<div id="display-area">
+    <div id="flower">🌸</div>
+    <div id="img-container"></div>
+    <div id="message-text"></div>
+</div>
+<div id="question-section" class="hidden">
+    <h1>هل تحبينني؟</h1>
+    <button onclick="finalMessage()">نعم</button>
+    <button onclick="finalMessage()">Yes</button>
+    <button onclick="finalMessage()">Si</button>
+    <button onclick="finalMessage()">Oui</button>
+</div>
+<div id="final-section" class="hidden">
+    <h1>أحبكِ أكثر من كل شيء ❤️</h1>
+    <p>أنتِ نبض قلبي وحياتي، وسأبقى بجانبكِ للأبد.</p>
+</div>
+<script>
+    const images = ["https://i.postimg.cc/fbygCPRs/Screenshot-2026-04-16-15-52-25-42-965bbf4d18d205f782c6b8409c5773a4.jpg", "https://i.postimg.cc/R0WXKng3/Screenshot-2026-04-16-15-52-18-02-965bbf4d18d205f782c6b8409c5773a4.jpg", "https://i.postimg.cc/BvPBXfvt/Screenshot-2026-04-16-15-52-05-57-965bbf4d18d205f782c6b8409c5773a4.jpg", "https://i.postimg.cc/NMY2Y39k/Screenshot-2026-04-16-15-51-55-70-965bbf4d18d205f782c6b8409c5773a4.jpg", "https://i.postimg.cc/G2qtRH13/Screenshot-2026-04-16-15-51-33-24-965bbf4d18d205f782c6b8409c5773a4.jpg", "https://i.postimg.cc/x1MdCs2Y/Screenshot-2026-04-16-15-52-12-00-965bbf4d18d205f782c6b8409c5773a4.jpg", "https://i.postimg.cc/RFVCg4nN/IMG-20260222-220629-235.jpg"];
+    const phrases = [
+        "بداية حكايتنا كانت صدفة صغيرة بصح حسيتها كأنها مكتوبة ليا من زمان ومن نهار دخلتي لحياتي كلش تبدل وولا عندي سبب نبتسم ونحلم اكثر",
+        "نهار شفتك اول مرة قلبي خفق بطريقة ما صراتليش من قبل وحسيت روحي طحت في حبك بلا ما نحس ووليت نشوف الدنيا بعينيك ونحسها اجمل بيك",
+        "وليت مدمن عليك وعلى كلامك وعلى ضحكتك حتى وانا بعيد عليك نحس روحي ناقص وقلبي يبقى يستناك في كل لحظة باش ترجعلي وتطمني عليك",
+        "ورغم لي يصرا بيناتنا وساعات نغلطو ولا نفهمو بعضنا غالط بصح ديما نرجعو لبعضنا بقلب اكبر وحب اقوى كأنو كل مرة نبدأو من جديد ونحبو بعضنا اكثر",
+        "جمالك يا روحي حاجة ما تتوصفش ملامحك كيوت بطريقة تخليني نضيع فيك وضحكتك فيها سحر تداوي القلب وتنسيني همومي ونبقى غير نتأملك بالساعات",
+        "نحبك حب صادق من قلبي حب كبير ما يتقاسش ونحس روحي محظوظ بلي عندي وحدة كيفك تشبهلي في تفكيري وفي روحي وكأنك نصي الثاني",
+        "وانا معاك نحب نكمل حياتي ونبقى جنبك في الفرح وفي الحزن وما نبدلك حتى بشي حاجة ونضحي على جالك بكلش ونخليك ديما اغلى حاجة عندي ونعيش نحبك كل يوم اكثر من لي قبل"
+    ];
+    let step = 0;
+    function nextStep() {
+        if (step < phrases.length) {
+            document.getElementById("img-container").innerHTML = <img src="${images[Math.floor(Math.random()*images.length)]}" alt="حب">;
+            document.getElementById("message-text").innerText = phrases[step];
+            step++;
+            setTimeout(nextStep, 5000); // تظهر كل مرحلة لمدة 5 ثواني
+        } else {
+            document.getElementById("display-area").classList.add("hidden");
+            document.getElementById("question-section").classList.remove("hidden");
+        }
+    }
+    function finalMessage() {
+        document.getElementById("question-section").classList.add("hidden");
+        document.getElementById("final-section").classList.remove("hidden");
+    }
+    window.onload = nextStep;
+</script>
+</body>
+</html>
