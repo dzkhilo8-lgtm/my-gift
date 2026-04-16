@@ -1,63 +1,261 @@
+> elkhalil:
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <title>إلى حبيبتي</title>
-    <style><!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رسالة خاصة</title>
-    <style>
-        body { background: #000; color: #fff; text-align: center; font-family: sans-serif; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        #display-area { width: 90%; max-width: 400px; }
-        img { width: 100%; border-radius: 15px; border: 2px solid #ff69b4; margin-bottom: 20px; }
-        #message-text { font-size: 20px; line-height: 1.6; margin: 20px; color: #ffebcd; }
-        .hidden { display: none; }
-        button { padding: 15px 25px; margin: 10px; border-radius: 10px; border: none; background: #ff69b4; color: white; cursor: pointer; }
-    </style>
+<meta charset="UTF-8">
+<title>Rose Love Story</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: radial-gradient(circle at top, #0b0b1a, #000);
+    overflow:hidden;
+    font-family:Segoe UI;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+/* 🌹 حاوية */
+#scene{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+}
+
+/* 🌹 وردة */
+#rose{
+    width:220px;
+    height:220px;
+    filter: drop-shadow(0 0 15px #ff4d6d);
+}
+
+/* بتلات */
+.petal{
+    transform-origin:center;
+    transition: all 1s ease;
+}
+
+/* مركز */
+.center{
+    transition: all 1s ease;
+}
+
+/* 🌿 ساق */
+#stem{
+    transition: height 1s ease;
+}
+
+/* 💬 النص */
+#text{
+    width:80%;
+    text-align:center;
+    color:#ff9ac1;
+    min-height:60px;
+    font-size:18px;
+}
+
+/* زر */
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    margin:5px;
+    cursor:pointer;
+}
+
+button:hover{background:#ff1e56;}
+
+.hidden{display:none;}
+
+/* 🌹 ورود إضافية */
+.floating-rose{
+    position:absolute;
+    font-size:25px;
+    animation: rise 6s linear forwards;
+}
+
+@keyframes rise{
+    from{transform:translateY(100vh) scale(0.5);opacity:1;}
+    to{transform:translateY(-20vh) scale(1.2);opacity:0;}
+}
+</style>
 </head>
+
 <body>
 
-<div id="display-area">
-    <div id="img-container"></div>
-    <div id="message-text">استعدي لشيء خاص...</div>
+<div id="scene">
+
+<!-- 🌹 وردة واقعية -->
+<svg id="rose" viewBox="0 0 200 200">
+
+<!-- ساق -->
+<line id="stem" x1="100" y1="200" x2="100" y2="200" stroke="#2ecc71" stroke-width="5"/>
+
+<!-- مركز -->
+<circle class="center" cx="100" cy="100" r="6" fill="#ff2e63"/>
+
+<!-- طبقات بتلات (شكل واقعي دائري) -->
+<g id="petals">
+
+<ellipse class="petal" cx="100" cy="70" rx="0" ry="0" fill="#ff4d6d"/>
+<ellipse class="petal" cx="70" cy="100" rx="0" ry="0" fill="#ff4d6d"/>
+<ellipse class="petal" cx="130" cy="100" rx="0" ry="0" fill="#ff4d6d"/>
+<ellipse class="petal" cx="100" cy="130" rx="0" ry="0" fill="#ff4d6d"/>
+
+<ellipse class="petal" cx="80" cy="80" rx="0" ry="0" fill="#ff6b81"/>
+<ellipse class="petal" cx="120" cy="80" rx="0" ry="0" fill="#ff6b81"/>
+
+</g>
+
+</svg>
+
+<div id="text">...</div>
+
 </div>
 
-<div id="question-section" class="hidden">
-    <h1>هل تحبينني؟</h1>
-    <button onclick="document.getElementById('question-section').style.display='none'; document.getElementById('final-section').style.display='block';">نعم</button>
+<!-- 🌍 سؤال -->
+<div id="question" class="hidden" style="text-align:center;">
+<h2 style="color:#ff4d6d;">هل تحبينني؟</h2>
+
+<button onclick="love()">نعم</button>
+<button onclick="love()">Yes</button>
+<button onclick="love()">Oui</button>
+<button onclick="love()">Sí</button>
+<button onclick="love()">Ja</button>
+<button onclick="love()">Tak</button>
 </div>
 
-<div id="final-section" class="hidden">
-    <h1>أحبكِ جداً ❤️</h1>
+<!-- ❤️ النهاية -->
+<div id="final" class="hidden" style="text-align:center;width:80%;">
+<h2 style="color:#ff4d6d;">❤️</h2>
+<p id="loveText" style="color:#ff9ac1;line-height:1.8;font-size:18px;"></p>
 </div>
 
 <script>
-    const data = [
-        {img: "https://i.postimg.cc/fbygCPRs/Screenshot-2026-04-16-15-52-25-42-965bbf4d18d205f782c6b8409c5773a4.jpg", text: "بداية حكايتنا كانت صدفة صغيرة..."},
-        {img: "https://i.postimg.cc/R0WXKng3/Screenshot-2026-04-16-15-52-18-02-965bbf4d18d205f782c6b8409c5773a4.jpg", text: "نهار شفتك اول مرة قلبي خفق..."},
-        {img: "https://i.postimg.cc/BvPBXfvt/Screenshot-2026-04-16-15-52-05-57-965bbf4d18d205f782c6b8409c5773a4.jpg", text: "وليت مدمن عليك وعلى كلامك..."},
-        {img: "https://i.postimg.cc/NMY2Y39k/Screenshot-2026-04-16-15-51-55-70-965bbf4d18d205f782c6b8409c5773a4.jpg", text: "ورغم لي يصرا بيناتنا..."},
-        {img: "https://i.postimg.cc/G2qtRH13/Screenshot-2026-04-16-15-51-33-24-965bbf4d18d205f782c6b8409c5773a4.jpg", text: "جمالك يا روحي حاجة ما تتوصفش..."},
-        {img: "https://i.postimg.cc/x1MdCs2Y/Screenshot-2026-04-16-15-52-12-00-965bbf4d18d205f782c6b8409c5773a4.jpg", text: "نحبك حب صادق من قلبي..."},
-        {img: "https://i.postimg.cc/RFVCg4nN/IMG-20260222-220629-235.jpg", text: "وانا معاك نحب نكمل حياتي..."}
-    ];
 
-    let i = 0;
-    function showNext() {
-        if (i < data.length) {
-            document.getElementById("img-container").innerHTML = <img src="${data[i].img}">;
-            document.getElementById("message-text").innerText = data[i].text;
-            i++;
-            setTimeout(showNext, 4000);
-        } else {
-            document.getElementById("display-area").style.display = "none";
-            document.getElementById("question-section").style.display = "block";
+let i=0;
+
+const texts=[
+"بدأت قصتنا بهدوء يشبه النسيم...",
+"ثم أصبحتِ أجمل صدفة في حياتي...",
+"كل يوم يزيد حبك في قلبي أكثر...",
+"أشتاق لك حتى وأنا أراك...",
+"أنتِ الراحة التي لا أريد فقدانها...",
+"وأنا مستعد أن أفعل أي شيء من أجلك...",
+"لأنك ببساطة… أنتِ كل حياتي ❤️"
+];
+
+/* 🌹 نمو الوردة الحقيقي */
+function grow(step){
+
+    let petals=document.querySelectorAll(".petal");
+    let scale=step*8;
+
+    petals.forEach((p)=>{
+        p.setAttribute("rx",scale);
+        p.setAttribute("ry",scale*0.8);
+    });
+
+    document.getElementById("stem")
+    .setAttribute("y2",200-step*15);
+}
+
+/* ✍️ كتابة */
+function type(text,cb){
+    let box=document.getElementById("text");
+    let j=0;
+    box.innerHTML="";
+
+    let t=setInterval(()=>{
+        box.innerHTML+=text[j];
+        j++;
+        if(j>=text.length){
+            clearInterval(t);
+            setTimeout(cb,800);
         }
+    },35);
+}
+
+/* 🚀 تشغيل */
+function next(){
+    if(i>=texts.length){
+        document.getElementById("question").classList.remove("hidden");
+        return;
     }
-    window.onload = showNext;
+
+    grow(i+1);
+
+    type(texts[i],()=>{
+        i++;
+        setTimeout(next,1200);
+    });
+}
+
+window.onload=()=>setTimeout(next,800);
+
+/* 🌍 عند الاختيار */
+function love(){
+
+> elkhalil:
+document.getElementById("question").style.display="none";
+    document.getElementById("final").classList.remove("hidden");
+
+    spawnRoses();
+
+    let msg=
+أحبكِ…
+
+أنتِ ليست مجرد شخص في حياتي،
+بل أنتِ الحياة نفسها بالنسبة لي.
+
+أشتاق لكِ في كل لحظة،
+وفي كل وقت أفكر فيكِ دون توقف.
+
+أعدكِ أن أكون سندك،
+أن أكون قلبك الذي لا يخذلك،
+وأن أفعل كل ما يجعل ابتسامتك لا تختفي.
+
+أحبك أكثر مما تستطيع الكلمات أن تشرح ❤️
+;
+
+    typeFinal(msg);
+}
+
+/* 🌹 ورود متحركة */
+function spawnRoses(){
+    for(let i=0;i<25;i++){
+        let r=document.createElement("div");
+        r.className="floating-rose";
+        r.innerHTML="🌹";
+        r.style.left=Math.random()*100+"vw";
+        r.style.animationDuration=(3+Math.random()*3)+"s";
+        document.body.appendChild(r);
+
+        setTimeout(()=>r.remove(),6000);
+    }
+}
+
+/* 💬 نص النهاية */
+function typeFinal(text){
+    let box=document.getElementById("loveText");
+    let j=0;
+    box.innerHTML="";
+
+    let t=setInterval(()=>{
+        box.innerHTML+=text[j];
+        j++;
+        if(j>=text.length) clearInterval(t);
+    },25);
+}
+
 </script>
+
 </body>
 </html>
